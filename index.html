@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" id="statusBarStyleMeta" content="default">
   <meta name="apple-mobile-web-app-title" content="點書神器">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" id="themeColorMeta" content="#007AFF">
+  <meta name="theme-color" id="themeColorMeta" content="#EEF2F7">
   <title>點書神器 v2.03</title>
   <link rel="icon" type="image/png" href="./logo.png">
   <link rel="apple-touch-icon" href="./logo.png">
@@ -1316,6 +1316,18 @@
       const toggle = document.getElementById('darkModeToggle');
       if (toggle) toggle.checked = isDark;
       safeStorageSet('dark_mode', isDark ? '1' : '0');
+
+      // 同步更新 iOS / Android 頂部狀態列顏色與樣式
+      const themeMeta = document.getElementById('themeColorMeta');
+      const statusBarColor = isDark ? '#101318' : '#EEF2F7';
+      if (themeMeta) themeMeta.setAttribute('content', statusBarColor);
+      document.documentElement.style.backgroundColor = statusBarColor;
+
+      const statusMeta = document.getElementById('statusBarStyleMeta');
+      if (statusMeta) {
+        statusMeta.setAttribute('content', isDark ? 'black-translucent' : 'default');
+      }
+
       // 重新套用目前主題色的透明度（深色模式軟底色稍深更清晰）
       applyThemeColor(currentThemeHex, currentThemeName, false);
     }
@@ -1340,9 +1352,6 @@
         el.style.setProperty('--primary-hover', adjustHex(hex, -10));
         el.style.setProperty('--primary-soft', hexToRgba(hex, softAlpha));
       });
-
-      const meta = document.getElementById('themeColorMeta');
-      if (meta) meta.setAttribute('content', hex);
 
       const labelEl = document.getElementById('themeColorLabel');
       if (labelEl) labelEl.innerText = currentThemeName;
@@ -1543,6 +1552,12 @@
         return;
       }
 
+      const noveltyVoices = new Set([
+        'albert', 'bad news', 'bahh', 'bells', 'boing', 'bubbles',
+        'cellos', 'fred', 'good news', 'jester', 'organ', 'superstar',
+        'trinoids', 'whisper', 'wobble', 'zarvox'
+      ]);
+
       let matched = [];
       if (langType === 'zh') {
         matched = availableVoices.filter(v => {
@@ -1560,10 +1575,23 @@
           ) && !l.includes('hk') && !n.includes('cantonese') && !n.includes('hong kong');
         });
       } else {
-        matched = availableVoices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+        matched = availableVoices.filter(v => {
+          const l = (v.lang || '').toLowerCase();
+          const n = (v.name || '').trim().toLowerCase();
+          return l.startsWith('en') && !noveltyVoices.has(n);
+        });
       }
 
       if (matched.length === 0) matched = availableVoices;
+
+      // 以 name + lang 去重，避免出現重複的語音選項
+      const seenKeys = new Set();
+      matched = matched.filter(v => {
+        const key = `${(v.name || '').trim().toLowerCase()}|${(v.lang || '').trim().toLowerCase()}`;
+        if (seenKeys.has(key)) return false;
+        seenKeys.add(key);
+        return true;
+      });
 
       let selectedApplied = false;
       matched.forEach(voice => {
