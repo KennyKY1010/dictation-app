@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="點書神器">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" id="themeColorMeta" content="#EEF2F7">
-  <title>點書神器 v2.03</title>
+  <title>點書神器 v2.04</title>
   <link rel="icon" type="image/png" href="./logo.png">
   <link rel="apple-touch-icon" href="./logo.png">
   <link rel="manifest" href="./manifest.json">
@@ -51,7 +51,7 @@
       --pinyin-font-size: 11.5px;
       --card-line-height: 1.75;
       --card-badge-size: 28px;
-      --ui-font-size: 15px;
+      --ui-font-size: 17px;
     }
 
     body.dark-mode {
@@ -246,8 +246,9 @@
       margin: 4px 2px 10px 2px;
     }
     .doc-title-text {
-      font-size: 0.92em;
-      font-weight: 600;
+      font-size: 1.15em;
+      font-weight: 700;
+      letter-spacing: -0.2px;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
@@ -303,42 +304,85 @@
       box-shadow: 0 6px 18px var(--primary-soft);
     }
 
-    /* 主頁快捷調節玻璃面板 (語速 / 停頓 / 重複) */
+    /* 主頁快捷調節玻璃面板 (語速獨立一行，停頓/重複並排，放大觸控手感) */
     .quick-tune-panel {
       background: rgba(118, 118, 128, 0.08);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 10px;
+      border-radius: 16px;
+      padding: 12px 14px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 16px;
     }
     .tune-item {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 4px;
+      align-items: stretch;
+      gap: 6px;
+    }
+    .tune-item.tune-full {
+      grid-column: 1 / -1;
     }
     .tune-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      font-size: 0.72em;
+      font-size: 0.86em;
       color: var(--subtext);
-      font-weight: 600;
+      font-weight: 700;
       padding: 0 2px;
     }
     .tune-val {
       color: var(--primary);
-      font-weight: 700;
+      font-size: 1.04em;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
-    .quick-tune-panel input[type=range] {
+
+    /* 商業級易拖曳自訂滑桿（適用首頁快捷面板與抽屜字級滑桿） */
+    .touch-slider {
+      -webkit-appearance: none;
+      appearance: none;
       width: 100%;
-      height: 4px;
-      accent-color: var(--primary);
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(120, 120, 128, 0.24);
+      outline: none;
       cursor: pointer;
+      margin: 7px 0;
+    }
+    body.dark-mode .touch-slider {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .touch-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--primary);
+      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .touch-slider::-webkit-slider-thumb:active {
+      transform: scale(1.12);
+    }
+    .touch-slider::-moz-range-thumb {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--primary);
+      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+    .touch-slider::-moz-range-track {
+      height: 7px;
+      border-radius: 999px;
+      background: transparent;
     }
 
     /* 狀態與語音引擎膠囊列 */
@@ -552,9 +596,64 @@
 
     .drawer-scroll {
       flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+    .drawer-page {
+      position: absolute;
+      inset: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       padding-right: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(26px);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .drawer-page.drawer-page-main {
+      transform: translateX(-20px);
+    }
+    .drawer-page.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+    .drawer-sub-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 0 10px 0;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.88em;
+      font-weight: 700;
+      padding: 5px 10px 5px 6px;
+      border-radius: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .drawer-back-btn:active { opacity: 0.75; }
+    .drawer-sub-title {
+      font-size: 0.98em;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    /* 防止句尾字元與標點（例如 。」）孤立換行 */
+    .keep-together {
+      display: inline-block;
+      white-space: nowrap;
+      vertical-align: bottom;
     }
     .drawer-section-title {
       font-size: 0.74em;
@@ -893,17 +992,17 @@
 
         <!-- 主頁常駐快捷調節玻璃面板 -->
         <div class="quick-tune-panel">
-          <div class="tune-item">
+          <div class="tune-item tune-full">
             <div class="tune-header"><span>語速</span><span class="tune-val" id="rateValShow">0.8x</span></div>
-            <input type="range" id="rateRange" min="0.1" max="4.0" step="0.1" value="0.8" oninput="onQuickTuneChange()">
+            <input type="range" class="touch-slider" id="rateRange" min="0.1" max="4.0" step="0.1" value="0.8" oninput="onQuickTuneChange()">
           </div>
           <div class="tune-item">
             <div class="tune-header"><span>停頓</span><span class="tune-val" id="pauseValShow">5s</span></div>
-            <input type="range" id="pauseRange" min="1" max="15" value="5" oninput="onQuickTuneChange()">
+            <input type="range" class="touch-slider" id="pauseRange" min="1" max="15" value="5" oninput="onQuickTuneChange()">
           </div>
           <div class="tune-item">
             <div class="tune-header"><span>重複</span><span class="tune-val" id="repeatValShow">1次</span></div>
-            <input type="range" id="repeatRange" min="1" max="5" value="1" oninput="onQuickTuneChange()">
+            <input type="range" class="touch-slider" id="repeatRange" min="1" max="5" value="1" oninput="onQuickTuneChange()">
           </div>
         </div>
 
@@ -918,7 +1017,7 @@
     <!-- 視圖 1：默書播放區 -->
     <div id="viewPlay" class="scroll-body" style="display: block;">
       <div id="sentenceContainer"></div>
-      <div class="copyright-footer">點書神器 v2.03 · © 2026 Kenny.Y Studio</div>
+      <div class="copyright-footer">點書神器 v2.04 · © 2026 Kenny.Y Studio</div>
     </div>
 
     <!-- 視圖 2：編輯 / 新增主題頁 -->
@@ -961,7 +1060,7 @@
           </button>
         </div>
       </div>
-      <div class="copyright-footer">點書神器 v2.03 · © 2026 Kenny.Y Studio</div>
+      <div class="copyright-footer">點書神器 v2.04 · © 2026 Kenny.Y Studio</div>
     </div>
   </div>
 
@@ -980,127 +1079,182 @@
     </div>
 
     <div class="drawer-scroll">
-      <div class="drawer-section-title">默書題庫</div>
-      <div class="drawer-group">
-        <div class="drawer-row" onclick="closeDrawer(); openSavedList();">
-          <div class="drawer-row-left">
-            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            開啟題庫
+      <!-- 第一層：主選單 -->
+      <div class="drawer-page drawer-page-main active" id="drawerPageMain">
+        <div class="drawer-section-title">默書題庫</div>
+        <div class="drawer-group">
+          <div class="drawer-row" onclick="closeDrawer(); openSavedList();">
+            <div class="drawer-row-left">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              開啟題庫
+            </div>
+            <svg class="icon-svg sm" style="color: var(--subtext);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
           </div>
-          <svg class="icon-svg sm" style="color: var(--subtext);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <div class="drawer-row" onclick="closeDrawer(); startNewTheme();">
+            <div class="drawer-row-left">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              新增默書主題
+            </div>
+            <svg class="icon-svg sm" style="color: var(--subtext);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
         </div>
-        <div class="drawer-row" onclick="closeDrawer(); startNewTheme();">
-          <div class="drawer-row-left">
-            <svg class="icon-svg sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            新增默書主題
+
+        <div class="drawer-section-title">設定</div>
+        <div class="drawer-group">
+          <div class="drawer-row" onclick="showDrawerPage('voice')">
+            <div class="drawer-row-left">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              語音與朗讀設定
+            </div>
+            <svg class="icon-svg sm" style="color: var(--subtext);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
           </div>
-          <svg class="icon-svg sm" style="color: var(--subtext);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <div class="drawer-row" onclick="showDrawerPage('backup')">
+            <div class="drawer-row-left">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              資料與備份
+            </div>
+            <svg class="icon-svg sm" style="color: var(--subtext);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+          <div class="drawer-row" onclick="showDrawerPage('appearance')">
+            <div class="drawer-row-left">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              外觀與顯示
+            </div>
+            <svg class="icon-svg sm" style="color: var(--subtext);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
         </div>
       </div>
 
-      <div class="drawer-section-title">資料與備份</div>
-      <div class="drawer-group">
-        <div class="drawer-row" onclick="exportBackupToFile()">
-          <div class="drawer-row-left">
-            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            匯出備份至檔案
-          </div>
-          <svg class="icon-svg sm" style="color: var(--subtext);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      <!-- 第二層子頁 1：語音與朗讀設定 -->
+      <div class="drawer-page" id="drawerPageVoice">
+        <div class="drawer-sub-header">
+          <button type="button" class="drawer-back-btn" onclick="showDrawerPage('main')">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            返回
+          </button>
+          <div class="drawer-sub-title">語音與朗讀設定</div>
         </div>
-        <div class="drawer-row" onclick="triggerImportBackup()">
-          <div class="drawer-row-left">
-            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            從檔案匯入備份
-          </div>
-          <svg class="icon-svg sm" style="color: var(--subtext);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
-      </div>
-
-      <div class="drawer-section-title">語音與朗讀設定</div>
-      <div class="drawer-group">
-        <div class="drawer-row" style="flex-direction: column; align-items: stretch; cursor: default;">
-          <div style="font-size: 0.85em; color: var(--subtext); font-weight: 600; margin-bottom: 6px;">語言種類</div>
-          <select id="langTypeSelect" onchange="onLanguageChange()">
-            <option value="zh" selected>普通話 / 國語</option>
-            <option value="en">英語 (英式 / 美式)</option>
-          </select>
-        </div>
-
-        <div class="drawer-row" style="flex-direction: column; align-items: stretch; cursor: default;">
-          <div style="font-size: 0.85em; color: var(--subtext); font-weight: 600; margin-bottom: 6px;">朗讀聲音引擎</div>
-          <div style="display: flex; gap: 6px;">
-            <select id="voiceDropdown" onchange="onVoiceChange()" style="flex: 1; font-size: 0.85em;">
-              <option value="">系統預設語音</option>
+        <div class="drawer-group" style="margin-top: 10px;">
+          <div class="drawer-row" style="flex-direction: column; align-items: stretch; cursor: default;">
+            <div style="font-size: 0.85em; color: var(--subtext); font-weight: 600; margin-bottom: 6px;">語言種類</div>
+            <select id="langTypeSelect" onchange="onLanguageChange()">
+              <option value="zh" selected>普通話 / 國語</option>
+              <option value="en">英語 (英式 / 美式)</option>
             </select>
-            <button type="button" class="btn-flat secondary" style="flex: none; padding: 8px 12px; font-size: 0.82em;" onclick="previewVoice()">
-              <svg class="icon-svg sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-              試聽
-            </button>
           </div>
-        </div>
 
-        <div class="drawer-row" onclick="toggleReadPunctuation()">
-          <div class="drawer-row-left">
-            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            朗讀標點符號
+          <div class="drawer-row" style="flex-direction: column; align-items: stretch; cursor: default;">
+            <div style="font-size: 0.85em; color: var(--subtext); font-weight: 600; margin-bottom: 6px;">朗讀聲音引擎</div>
+            <div style="display: flex; gap: 6px;">
+              <select id="voiceDropdown" onchange="onVoiceChange()" style="flex: 1; font-size: 0.85em;">
+                <option value="">系統預設語音</option>
+              </select>
+              <button type="button" class="btn-flat secondary" style="flex: none; padding: 8px 12px; font-size: 0.82em;" onclick="previewVoice()">
+                <svg class="icon-svg sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                試聽
+              </button>
+            </div>
           </div>
-          <label class="toggle-switch" onclick="event.stopPropagation()">
-            <input type="checkbox" id="readPunctuationToggle" checked onchange="saveSettings()">
-            <span class="slider"></span>
-          </label>
+
+          <div class="drawer-row" onclick="toggleReadPunctuation()">
+            <div class="drawer-row-left">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              朗讀標點符號
+            </div>
+            <label class="toggle-switch" onclick="event.stopPropagation()">
+              <input type="checkbox" id="readPunctuationToggle" checked onchange="saveSettings()">
+              <span class="slider"></span>
+            </label>
+          </div>
         </div>
       </div>
 
-      <div class="drawer-section-title">外觀與顯示</div>
-      <div class="drawer-group">
-        <div class="drawer-row" onclick="toggleDarkMode()">
-          <div class="drawer-row-left">
-            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            深色模式
-          </div>
-          <label class="toggle-switch" onclick="event.stopPropagation()">
-            <input type="checkbox" id="darkModeToggle" onchange="setDarkMode(this.checked)">
-            <span class="slider"></span>
-          </label>
+      <!-- 第二層子頁 2：資料與備份 -->
+      <div class="drawer-page" id="drawerPageBackup">
+        <div class="drawer-sub-header">
+          <button type="button" class="drawer-back-btn" onclick="showDrawerPage('main')">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            返回
+          </button>
+          <div class="drawer-sub-title">資料與備份</div>
         </div>
-
-        <div class="drawer-row" style="flex-direction: column; align-items: stretch; cursor: default;">
-          <div style="display: flex; justify-content: space-between; font-size: 0.85em; font-weight: 600; margin-bottom: 4px;">
-            <span>主題顏色</span><span id="themeColorLabel" style="color: var(--primary);">蘋果藍</span>
+        <div class="drawer-group" style="margin-top: 10px;">
+          <div class="drawer-row" onclick="exportBackupToFile()">
+            <div class="drawer-row-left">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              匯出備份至檔案
+            </div>
+            <svg class="icon-svg sm" style="color: var(--subtext);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
           </div>
-          <div class="theme-swatches-grid">
-            <button type="button" class="color-swatch active" style="background:#007AFF;" data-color="#007AFF" data-name="蘋果藍" onclick="applyThemeColor('#007AFF', '蘋果藍')" aria-label="蘋果藍"></button>
-            <button type="button" class="color-swatch" style="background:#5856D6;" data-color="#5856D6" data-name="深海靛" onclick="applyThemeColor('#5856D6', '深海靛')" aria-label="深海靛"></button>
-            <button type="button" class="color-swatch" style="background:#34C759;" data-color="#34C759" data-name="森林綠" onclick="applyThemeColor('#34C759', '森林綠')" aria-label="森林綠"></button>
-            <button type="button" class="color-swatch" style="background:#00A3A3;" data-color="#00A3A3" data-name="薄荷青" onclick="applyThemeColor('#00A3A3', '薄荷青')" aria-label="薄荷青"></button>
-            <button type="button" class="color-swatch" style="background:#FF9500;" data-color="#FF9500" data-name="焦糖橙" onclick="applyThemeColor('#FF9500', '焦糖橙')" aria-label="焦糖橙"></button>
-            <button type="button" class="color-swatch" style="background:#FF3B5C;" data-color="#FF3B5C" data-name="珊瑚紅" onclick="applyThemeColor('#FF3B5C', '珊瑚紅')" aria-label="珊瑚紅"></button>
-            <button type="button" class="color-swatch" style="background:#EC4899;" data-color="#EC4899" data-name="櫻花粉" onclick="applyThemeColor('#EC4899', '櫻花粉')" aria-label="櫻花粉"></button>
-            <button type="button" class="color-swatch" style="background:#AF52DE;" data-color="#AF52DE" data-name="薰衣草紫" onclick="applyThemeColor('#AF52DE', '薰衣草紫')" aria-label="薰衣草紫"></button>
-            <button type="button" class="color-swatch" style="background:#A26B46;" data-color="#A26B46" data-name="奶茶棕" onclick="applyThemeColor('#A26B46', '奶茶棕')" aria-label="奶茶棕"></button>
-            <button type="button" class="color-swatch" style="background:#4B5563;" data-color="#4B5563" data-name="曜石灰" onclick="applyThemeColor('#4B5563', '曜石灰')" aria-label="曜石灰"></button>
+          <div class="drawer-row" onclick="triggerImportBackup()">
+            <div class="drawer-row-left">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              從檔案匯入備份
+            </div>
+            <svg class="icon-svg sm" style="color: var(--subtext);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
           </div>
         </div>
+      </div>
 
-        <div class="drawer-row" style="flex-direction: column; align-items: stretch; cursor: default;">
-          <div style="display: flex; justify-content: space-between; font-size: 0.85em; font-weight: 600; margin-bottom: 6px;">
-            <span>課文拼音字級</span><span id="cardFontSizeLabel" style="color: var(--primary);">3 (L)</span>
-          </div>
-          <input type="range" id="cardFontSizeRange" min="1" max="5" value="3" oninput="setCardFontSize(this.value)" style="width: 100%; accent-color: var(--primary);">
+      <!-- 第二層子頁 3：外觀與顯示 -->
+      <div class="drawer-page" id="drawerPageAppearance">
+        <div class="drawer-sub-header">
+          <button type="button" class="drawer-back-btn" onclick="showDrawerPage('main')">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            返回
+          </button>
+          <div class="drawer-sub-title">外觀與顯示</div>
         </div>
-
-        <div class="drawer-row" style="flex-direction: column; align-items: stretch; cursor: default;">
-          <div style="display: flex; justify-content: space-between; font-size: 0.85em; font-weight: 600; margin-bottom: 6px;">
-            <span>介面文字大小</span><span id="uiFontSizeLabel" style="color: var(--primary);">3 (標準)</span>
+        <div class="drawer-group" style="margin-top: 10px;">
+          <div class="drawer-row" onclick="toggleDarkMode()">
+            <div class="drawer-row-left">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              深色模式
+            </div>
+            <label class="toggle-switch" onclick="event.stopPropagation()">
+              <input type="checkbox" id="darkModeToggle" onchange="setDarkMode(this.checked)">
+              <span class="slider"></span>
+            </label>
           </div>
-          <input type="range" id="uiFontSizeRange" min="1" max="5" value="3" oninput="setUIFontSize(this.value)" style="width: 100%; accent-color: var(--primary);">
+
+          <div class="drawer-row" style="flex-direction: column; align-items: stretch; cursor: default;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.85em; font-weight: 600; margin-bottom: 4px;">
+              <span>主題顏色</span><span id="themeColorLabel" style="color: var(--primary);">蘋果藍</span>
+            </div>
+            <div class="theme-swatches-grid">
+              <button type="button" class="color-swatch active" style="background:#007AFF;" data-color="#007AFF" data-name="蘋果藍" onclick="applyThemeColor('#007AFF', '蘋果藍')" aria-label="蘋果藍"></button>
+              <button type="button" class="color-swatch" style="background:#5856D6;" data-color="#5856D6" data-name="深海靛" onclick="applyThemeColor('#5856D6', '深海靛')" aria-label="深海靛"></button>
+              <button type="button" class="color-swatch" style="background:#34C759;" data-color="#34C759" data-name="森林綠" onclick="applyThemeColor('#34C759', '森林綠')" aria-label="森林綠"></button>
+              <button type="button" class="color-swatch" style="background:#00A3A3;" data-color="#00A3A3" data-name="薄荷青" onclick="applyThemeColor('#00A3A3', '薄荷青')" aria-label="薄荷青"></button>
+              <button type="button" class="color-swatch" style="background:#FF9500;" data-color="#FF9500" data-name="焦糖橙" onclick="applyThemeColor('#FF9500', '焦糖橙')" aria-label="焦糖橙"></button>
+              <button type="button" class="color-swatch" style="background:#FF3B5C;" data-color="#FF3B5C" data-name="珊瑚紅" onclick="applyThemeColor('#FF3B5C', '珊瑚紅')" aria-label="珊瑚紅"></button>
+              <button type="button" class="color-swatch" style="background:#EC4899;" data-color="#EC4899" data-name="櫻花粉" onclick="applyThemeColor('#EC4899', '櫻花粉')" aria-label="櫻花粉"></button>
+              <button type="button" class="color-swatch" style="background:#AF52DE;" data-color="#AF52DE" data-name="薰衣草紫" onclick="applyThemeColor('#AF52DE', '薰衣草紫')" aria-label="薰衣草紫"></button>
+              <button type="button" class="color-swatch" style="background:#A26B46;" data-color="#A26B46" data-name="奶茶棕" onclick="applyThemeColor('#A26B46', '奶茶棕')" aria-label="奶茶棕"></button>
+              <button type="button" class="color-swatch" style="background:#4B5563;" data-color="#4B5563" data-name="曜石灰" onclick="applyThemeColor('#4B5563', '曜石灰')" aria-label="曜石灰"></button>
+            </div>
+          </div>
+
+          <div class="drawer-row" style="flex-direction: column; align-items: stretch; cursor: default;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.85em; font-weight: 600; margin-bottom: 4px;">
+              <span>課文拼音字級</span><span id="cardFontSizeLabel" style="color: var(--primary);">3 (L)</span>
+            </div>
+            <input type="range" class="touch-slider" id="cardFontSizeRange" min="1" max="6" value="3" oninput="setCardFontSize(this.value)">
+          </div>
+
+          <div class="drawer-row" style="flex-direction: column; align-items: stretch; cursor: default;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.85em; font-weight: 600; margin-bottom: 4px;">
+              <span>介面文字大小</span><span id="uiFontSizeLabel" style="color: var(--primary);">4 (略大)</span>
+            </div>
+            <input type="range" class="touch-slider" id="uiFontSizeRange" min="1" max="6" value="4" oninput="setUIFontSize(this.value)">
+          </div>
         </div>
       </div>
     </div>
 
     <div class="drawer-footer">
-      <div class="drawer-version-badge">Version 2.03</div>
-      <div>© 2026 Kenny.Y Studio</div>
+      <div class="drawer-version-badge">Version 2.04</div>
+      <div>點書神器 v2.04 · © 2026 Kenny.Y Studio</div>
     </div>
   </aside>
 
@@ -1197,14 +1351,16 @@
       '2': { card: '17px', pinyin: '10.5px', lh: '1.7', badge: '25px', label: '2 (M)' },
       '3': { card: '20px', pinyin: '11.5px', lh: '1.75', badge: '28px', label: '3 (L)' },
       '4': { card: '23px', pinyin: '13px', lh: '1.8', badge: '32px', label: '4 (XL)' },
-      '5': { card: '26px', pinyin: '14.5px', lh: '1.85', badge: '36px', label: '5 (XXL)' }
+      '5': { card: '26px', pinyin: '14.5px', lh: '1.85', badge: '36px', label: '5 (XXL)' },
+      '6': { card: '29px', pinyin: '16px', lh: '1.9', badge: '40px', label: '6 (XXXL)' }
     };
     const uiSizeMap = {
       '1': { size: '13px', label: '1 (極細)' },
       '2': { size: '14px', label: '2 (略細)' },
       '3': { size: '15px', label: '3 (標準)' },
       '4': { size: '17px', label: '4 (略大)' },
-      '5': { size: '19px', label: '5 (極大)' }
+      '5': { size: '19px', label: '5 (極大)' },
+      '6': { size: '21px', label: '6 (特大)' }
     };
 
     /* =========================================
@@ -1273,7 +1429,27 @@
     /* =========================================
        側邊抽屜控制
        ========================================= */
+    /* =========================================
+       側邊抽屜控制（多層級子選單 Drill-down）
+       ========================================= */
+    function showDrawerPage(pageKey) {
+      const pageMap = {
+        main: 'drawerPageMain',
+        voice: 'drawerPageVoice',
+        backup: 'drawerPageBackup',
+        appearance: 'drawerPageAppearance'
+      };
+      Object.keys(pageMap).forEach(key => {
+        const el = document.getElementById(pageMap[key]);
+        if (!el) return;
+        const isActive = key === pageKey;
+        el.classList.toggle('active', isActive);
+        if (isActive) el.scrollTop = 0;
+      });
+    }
+
     function openDrawer() {
+      showDrawerPage('main');
       const backdrop = document.getElementById('drawerBackdrop');
       const drawer = document.getElementById('sideDrawer');
       if (backdrop) backdrop.classList.add('open');
@@ -1382,11 +1558,11 @@
 
     function setUIFontSize(val) {
       const key = String(val);
-      const cfg = uiSizeMap[key] || uiSizeMap['3'];
+      const cfg = uiSizeMap[key] || uiSizeMap['4'];
       document.documentElement.style.setProperty('--ui-font-size', cfg.size);
       const label = document.getElementById('uiFontSizeLabel');
       if (label) label.innerText = cfg.label;
-      safeStorageSet('ui_font_level', uiSizeMap[key] ? key : '3');
+      safeStorageSet('ui_font_level', uiSizeMap[key] ? key : '4');
     }
 
     /* =========================================
@@ -1725,17 +1901,35 @@
       try {
         const list = lib.pinyin(safeText, { type: 'all' });
         if (!Array.isArray(list)) return escapeHtml(safeText);
-        let res = '';
+        // 將緊接在漢字後的句尾標點／引號／括號綁定成同一群組，防止「。」」單獨掉行
+        const trailingPunctRe = /^[，。！？；：、,.!?;:」』”’\)）]+$/;
+        const tokens = [];
         list.forEach(item => {
           const origin = item && typeof item.origin === 'string' ? item.origin : '';
           const py = item && typeof item.pinyin === 'string' ? item.pinyin : '';
           if (/[\u4e00-\u9fa5]/.test(origin) && py) {
-            res += `<ruby>${escapeHtml(origin)}<rt>${escapeHtml(py)}</rt></ruby>`;
+            tokens.push(`<ruby>${escapeHtml(origin)}<rt>${escapeHtml(py)}</rt></ruby>`);
           } else {
-            res += escapeHtml(origin);
+            tokens.push(escapeHtml(origin));
           }
         });
-        return res;
+
+        const grouped = [];
+        for (let i = 0; i < list.length; i++) {
+          const origin = list[i] && typeof list[i].origin === 'string' ? list[i].origin : '';
+          if (grouped.length > 0 && origin && trailingPunctRe.test(origin)) {
+            grouped[grouped.length - 1] += tokens[i];
+          } else {
+            grouped.push(tokens[i]);
+          }
+        }
+        return grouped.map(chunk => {
+          // 只有在群組尾端含有標點時才包 keep-together，保持正常自動換行
+          if (/[，。！？；：、,.!?;:」』”’\)）]$/.test(chunk)) {
+            return `<span class="keep-together">${chunk}</span>`;
+          }
+          return chunk;
+        }).join('');
       } catch (e) {
         return escapeHtml(safeText);
       }
@@ -2332,7 +2526,7 @@
 
       const payload = {
         app: '點書神器',
-        version: '2.03',
+        version: '2.04',
         exportedAt: formatNowTimestamp(),
         count: history.length,
         items: history
@@ -2508,9 +2702,9 @@
       if (cardRange) cardRange.value = cardSizeMap[savedCardLevel] ? savedCardLevel : '3';
       setCardFontSize(savedCardLevel);
 
-      const savedUiLevel = safeStorageGet('ui_font_level', '3');
+      const savedUiLevel = safeStorageGet('ui_font_level', '4');
       const uiRange = document.getElementById('uiFontSizeRange');
-      if (uiRange) uiRange.value = uiSizeMap[savedUiLevel] ? savedUiLevel : '3';
+      if (uiRange) uiRange.value = uiSizeMap[savedUiLevel] ? savedUiLevel : '4';
       setUIFontSize(savedUiLevel);
 
       // 恢復語音與播放設定（容錯舊版或損壞 JSON）
