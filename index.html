@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="點書神器">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" id="themeColorMeta" content="#EEF2F7">
-  <title>點書神器 v2.04</title>
+  <title>點書神器 v2.05</title>
   <link rel="icon" type="image/png" href="./logo.png">
   <link rel="apple-touch-icon" href="./logo.png">
   <link rel="manifest" href="./manifest.json">
@@ -118,7 +118,7 @@
     .icon-svg.fill { fill: currentColor; stroke: none; }
 
     /* =========================================
-       頂部磨砂毛玻璃控制區 (Sticky Glass Header)
+       頂部磨砂毛玻璃控制區 (精簡固定 Header)
        ========================================= */
     .top-glass-header {
       flex-shrink: 0;
@@ -127,7 +127,7 @@
       -webkit-backdrop-filter: blur(22px) saturate(180%);
       border-bottom: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      padding: env(safe-area-inset-top) 14px 12px 14px;
+      padding: env(safe-area-inset-top) 14px 10px 14px;
       z-index: 50;
     }
 
@@ -277,12 +277,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 28px;
-      margin-bottom: 10px;
+      gap: 32px;
+      margin: 6px 0 2px 0;
     }
     .btn-ctrl-circle {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: 1px solid var(--glass-border);
       background: var(--card-bg);
@@ -296,8 +296,8 @@
     }
     .btn-ctrl-circle:active { transform: scale(0.92); }
     .btn-ctrl-circle.play-main {
-      width: 62px;
-      height: 62px;
+      width: 58px;
+      height: 58px;
       background: var(--active-card-bg);
       color: #FFFFFF;
       border: none;
@@ -649,6 +649,62 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    /* 底部磨砂玻璃單手控制台 (Bottom One-Handed Dock) */
+    .bottom-glass-dock {
+      flex-shrink: 0;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-top: 1px solid var(--glass-border);
+      box-shadow: 0 -6px 28px rgba(0, 35, 90, 0.08);
+      padding: 10px 14px calc(env(safe-area-inset-bottom) + 6px) 14px;
+      z-index: 50;
+    }
+    body.dark-mode .bottom-glass-dock {
+      box-shadow: 0 -6px 28px rgba(0, 0, 0, 0.42);
+    }
+    .bottom-action-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .dock-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.86em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.12s;
+    }
+    .dock-action-btn svg { color: var(--primary); }
+    .dock-action-btn:active {
+      background: var(--circle-bg);
+      transform: scale(0.95);
+    }
+    .dock-footer {
+      text-align: center;
+      font-size: 0.68em;
+      color: var(--subtext);
+      opacity: 0.72;
+      margin-top: 6px;
+      letter-spacing: 0.2px;
+    }
+    .drawer-hint-text {
+      font-size: 0.76em;
+      color: var(--subtext);
+      line-height: 1.4;
+      margin-top: 4px;
+    }
     /* 防止句尾字元與標點（例如 。」）孤立換行 */
     .keep-together {
       display: inline-block;
@@ -934,90 +990,97 @@
 <body>
 
   <div class="app-wrapper">
-    <!-- 頂部固定毛玻璃面板 -->
+    <!-- 頂部精簡固定毛玻璃列（只保留 Logo、App 名稱與目前課文標題） -->
     <div class="top-glass-header">
-      <div class="nav-bar">
-        <div class="nav-left-group">
-          <button type="button" class="icon-btn menu-btn" onclick="openDrawer()" aria-label="開啟選單">
-            <svg class="icon-svg" viewBox="0 0 24 24">
-              <line x1="3" y1="6.5" x2="21" y2="6.5"/>
-              <line x1="3" y1="12" x2="21" y2="12"/>
-              <line x1="3" y1="17.5" x2="21" y2="17.5"/>
-            </svg>
-          </button>
-          <div class="brand-title-wrap">
-            <img src="./logo.png" alt="點書神器" class="brand-logo-img brand-logo-mini">
-            <div class="app-brand-name">點書神器</div>
-          </div>
+      <div class="nav-bar" style="min-height: 42px;">
+        <div class="brand-title-wrap">
+          <img src="./logo.png" alt="點書神器" class="brand-logo-img brand-logo-mini">
+          <div class="app-brand-name">點書神器</div>
         </div>
 
-        <div class="nav-right-group">
-          <button type="button" class="icon-btn share-mini-btn" onclick="shareCurrentArticle()" aria-label="分享目前文章" title="分享目前文章">
-            <svg class="icon-svg sm" viewBox="0 0 24 24">
-              <circle cx="18" cy="5" r="3"/>
-              <circle cx="6" cy="12" r="3"/>
-              <circle cx="18" cy="19" r="3"/>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-            </svg>
-          </button>
-          <button type="button" class="nav-action-pill" id="topRightBtn" onclick="toggleEditView()">
-            <svg class="icon-svg sm" viewBox="0 0 24 24">
-              <path d="M12 20h9"/>
-              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
-            </svg>
-            <span id="topRightBtnText">編輯</span>
-          </button>
-        </div>
+        <button type="button" class="nav-action-pill" id="editDoneBtn" onclick="toggleEditView()" style="display: none;">
+          <svg class="icon-svg sm" viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <span>完成</span>
+        </button>
       </div>
 
-      <!-- 主頁播放控制組件 -->
-      <div id="topPlayerSection">
-        <div class="current-doc-strip">
-          <div class="doc-title-text" id="articleTitleDisplay">第九課 狐狸和葡萄</div>
-          <span class="tag-pill passage" id="articleTagDisplay">課文</span>
-        </div>
-
-        <div class="player-controls">
-          <button type="button" class="btn-ctrl-circle" onclick="manualPrev()" aria-label="上一句">
-            <svg class="icon-svg fill" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-          </button>
-          <button type="button" class="btn-ctrl-circle play-main" id="playBtn" onclick="togglePlay()" aria-label="播放或暫停">
-            <svg class="icon-svg lg fill" id="playIconSvg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </button>
-          <button type="button" class="btn-ctrl-circle" onclick="manualNext()" aria-label="下一句">
-            <svg class="icon-svg fill" viewBox="0 0 24 24"><path d="M16 6h2v12h-2zm-1.5 6L6 6v12z"/></svg>
-          </button>
-        </div>
-
-        <!-- 主頁常駐快捷調節玻璃面板 -->
-        <div class="quick-tune-panel">
-          <div class="tune-item tune-full">
-            <div class="tune-header"><span>語速</span><span class="tune-val" id="rateValShow">0.8x</span></div>
-            <input type="range" class="touch-slider" id="rateRange" min="0.1" max="4.0" step="0.1" value="0.8" oninput="onQuickTuneChange()">
-          </div>
-          <div class="tune-item">
-            <div class="tune-header"><span>停頓</span><span class="tune-val" id="pauseValShow">5s</span></div>
-            <input type="range" class="touch-slider" id="pauseRange" min="1" max="15" value="5" oninput="onQuickTuneChange()">
-          </div>
-          <div class="tune-item">
-            <div class="tune-header"><span>重複</span><span class="tune-val" id="repeatValShow">1次</span></div>
-            <input type="range" class="touch-slider" id="repeatRange" min="1" max="5" value="1" oninput="onQuickTuneChange()">
-          </div>
-        </div>
-
-        <div class="status-strip">
-          <div id="capsuleVoiceInfo">普通話 · 預設 · 0.8x</div>
-          <div id="capsuleParaInfo">第 1 段</div>
-        </div>
-        <div id="countdownStatus" class="countdown-text"></div>
+      <div class="current-doc-strip" id="topDocStrip" style="margin: 4px 2px 0 2px;">
+        <div class="doc-title-text" id="articleTitleDisplay">第九課 狐狸和葡萄</div>
+        <span class="tag-pill passage" id="articleTagDisplay">課文</span>
       </div>
     </div>
 
-    <!-- 視圖 1：默書播放區 -->
+    <!-- 視圖 1：默書播放區（中間最大閱讀空間） -->
     <div id="viewPlay" class="scroll-body" style="display: block;">
       <div id="sentenceContainer"></div>
-      <div class="copyright-footer">點書神器 v2.04 · © 2026 Kenny.Y Studio</div>
+    </div>
+
+    <!-- 底部單手操作磨砂玻璃控制台 -->
+    <div class="bottom-glass-dock" id="bottomPlayerDock">
+      <div class="quick-tune-panel">
+        <div class="tune-item tune-full">
+          <div class="tune-header"><span>語速</span><span class="tune-val" id="rateValShow">0.8x</span></div>
+          <input type="range" class="touch-slider" id="rateRange" min="0.05" max="4.0" step="0.01" value="0.8" oninput="onQuickTuneChange()">
+        </div>
+        <div class="tune-item">
+          <div class="tune-header"><span>停頓</span><span class="tune-val" id="pauseValShow">5s</span></div>
+          <input type="range" class="touch-slider" id="pauseRange" min="1" max="15" value="5" oninput="onQuickTuneChange()">
+        </div>
+        <div class="tune-item">
+          <div class="tune-header"><span>重複</span><span class="tune-val" id="repeatValShow">1次</span></div>
+          <input type="range" class="touch-slider" id="repeatRange" min="1" max="5" value="1" oninput="onQuickTuneChange()">
+        </div>
+      </div>
+
+      <div class="status-strip">
+        <div id="capsuleVoiceInfo">普通話 · 預設 · 0.8x</div>
+        <div id="capsuleParaInfo">第 1 段</div>
+      </div>
+      <div id="countdownStatus" class="countdown-text"></div>
+
+      <div class="player-controls">
+        <button type="button" class="btn-ctrl-circle" onclick="manualPrev()" aria-label="上一句">
+          <svg class="icon-svg fill" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button type="button" class="btn-ctrl-circle play-main" id="playBtn" onclick="togglePlay()" aria-label="播放或暫停">
+          <svg class="icon-svg lg fill" id="playIconSvg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button type="button" class="btn-ctrl-circle" onclick="manualNext()" aria-label="下一句">
+          <svg class="icon-svg fill" viewBox="0 0 24 24"><path d="M16 6h2v12h-2zm-1.5 6L6 6v12z"/></svg>
+        </button>
+      </div>
+
+      <div class="bottom-action-bar">
+        <button type="button" class="dock-action-btn" onclick="openDrawer()" aria-label="開啟選單">
+          <svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke-width: 2.3;">
+            <line x1="3" y1="6.5" x2="21" y2="6.5"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17.5" x2="21" y2="17.5"/>
+          </svg>
+          <span>選單</span>
+        </button>
+        <button type="button" class="dock-action-btn" onclick="shareCurrentArticle()" aria-label="分享目前文章">
+          <svg class="icon-svg sm" viewBox="0 0 24 24">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span>分享</span>
+        </button>
+        <button type="button" class="dock-action-btn" id="bottomEditBtn" onclick="toggleEditView()" aria-label="編輯內容">
+          <svg class="icon-svg sm" viewBox="0 0 24 24">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+          <span id="bottomEditBtnText">編輯</span>
+        </button>
+      </div>
+
+      <div class="dock-footer">點書神器 v2.05 · © 2026 Kenny.Y Studio</div>
     </div>
 
     <!-- 視圖 2：編輯 / 新增主題頁 -->
@@ -1060,7 +1123,7 @@
           </button>
         </div>
       </div>
-      <div class="copyright-footer">點書神器 v2.04 · © 2026 Kenny.Y Studio</div>
+      <div class="copyright-footer">點書神器 v2.05 · © 2026 Kenny.Y Studio</div>
     </div>
   </div>
 
@@ -1166,7 +1229,22 @@
               <span class="slider"></span>
             </label>
           </div>
+
+          <div class="drawer-row" onclick="toggleAutoPace()" style="align-items: flex-start;">
+            <div style="flex: 1; min-width: 0;">
+              <div class="drawer-row-left">
+                <svg class="icon-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="9" y1="9" x2="9" y2="15"/><line x1="15" y1="9" x2="15" y2="15"/></svg>
+                長句自動分拍（約 4–5 字微停）
+              </div>
+              <div class="drawer-hint-text">長句會按詞語每 4–5 字略作換氣停頓</div>
+            </div>
+            <label class="toggle-switch" onclick="event.stopPropagation()" style="margin-top: 2px;">
+              <input type="checkbox" id="autoPaceToggle" checked onchange="saveSettings()">
+              <span class="slider"></span>
+            </label>
+          </div>
         </div>
+        <div class="drawer-hint-text" style="padding: 8px 6px 0 6px;">註：部分手機系統語音引擎最低僅支援至 0.1x。</div>
       </div>
 
       <!-- 第二層子頁 2：資料與備份 -->
@@ -1253,8 +1331,8 @@
     </div>
 
     <div class="drawer-footer">
-      <div class="drawer-version-badge">Version 2.04</div>
-      <div>點書神器 v2.04 · © 2026 Kenny.Y Studio</div>
+      <div class="drawer-version-badge">Version 2.05</div>
+      <div>點書神器 v2.05 · © 2026 Kenny.Y Studio</div>
     </div>
   </aside>
 
@@ -1568,6 +1646,26 @@
     /* =========================================
        主頁快捷調節面板同步
        ========================================= */
+    function formatRateValue(rate) {
+      const safe = Number.isFinite(rate) ? Math.min(4.0, Math.max(0.05, rate)) : 0.8;
+      if (safe < 0.1) return `${safe.toFixed(2)}x`;
+      const fixed2 = safe.toFixed(2);
+      return fixed2.endsWith('0') ? `${safe.toFixed(1)}x` : `${fixed2}x`;
+    }
+
+    function saveLastActiveDoc() {
+      const titleInput = document.getElementById('titleInput');
+      const textInput = document.getElementById('textInput');
+      const title = (titleInput ? titleInput.value.trim() : '') || DEFAULT_TITLE;
+      const text = textInput ? textInput.value : '';
+      if (!text.trim()) return;
+      safeStorageSet('last_active_doc', JSON.stringify({
+        title,
+        text,
+        tag: currentTag === '生字' ? '生字' : '課文'
+      }));
+    }
+
     function onQuickTuneChange() {
       const rateEl = document.getElementById('rateRange');
       const pauseEl = document.getElementById('pauseRange');
@@ -1575,14 +1673,13 @@
       if (!rateEl || !pauseEl || !repeatEl) return;
 
       const rate = parseFloat(rateEl.value);
-      const safeRate = Number.isFinite(rate) ? Math.min(4.0, Math.max(0.1, rate)) : 0.8;
       const pause = parseInt(pauseEl.value, 10) || 5;
       const rep = parseInt(repeatEl.value, 10) || 1;
 
       const rateShow = document.getElementById('rateValShow');
       const pauseShow = document.getElementById('pauseValShow');
       const repeatShow = document.getElementById('repeatValShow');
-      if (rateShow) rateShow.innerText = `${safeRate.toFixed(1)}x`;
+      if (rateShow) rateShow.innerText = formatRateValue(rate);
       if (pauseShow) pauseShow.innerText = `${pause}s`;
       if (repeatShow) repeatShow.innerText = `${rep}次`;
 
@@ -1597,11 +1694,19 @@
       saveSettings();
     }
 
+    function toggleAutoPace() {
+      const t = document.getElementById('autoPaceToggle');
+      if (!t) return;
+      t.checked = !t.checked;
+      saveSettings();
+    }
+
     function saveSettings() {
       const rateEl = document.getElementById('rateRange');
       const pauseEl = document.getElementById('pauseRange');
       const repeatEl = document.getElementById('repeatRange');
       const punctEl = document.getElementById('readPunctuationToggle');
+      const autoPaceEl = document.getElementById('autoPaceToggle');
       const langEl = document.getElementById('langTypeSelect');
       const voiceEl = document.getElementById('voiceDropdown');
 
@@ -1610,6 +1715,7 @@
         pause: pauseEl ? pauseEl.value : '5',
         repeat: repeatEl ? repeatEl.value : '1',
         readPunct: punctEl ? punctEl.checked : true,
+        autoPace: autoPaceEl ? autoPaceEl.checked : true,
         langType: langEl ? langEl.value : 'zh',
         voiceName: voiceEl && voiceEl.value ? voiceEl.value : savedVoiceName
       }));
@@ -1623,23 +1729,28 @@
     }
 
     function switchView(view) {
+      const prevView = currentView;
       currentView = view;
-      const btnText = document.getElementById('topRightBtnText');
       const viewPlay = document.getElementById('viewPlay');
       const viewEdit = document.getElementById('viewEdit');
-      const topPlayer = document.getElementById('topPlayerSection');
+      const bottomDock = document.getElementById('bottomPlayerDock');
+      const topDocStrip = document.getElementById('topDocStrip');
+      const editDoneBtn = document.getElementById('editDoneBtn');
 
       if (view === 'play') {
         if (viewPlay) viewPlay.style.display = 'block';
         if (viewEdit) viewEdit.style.display = 'none';
-        if (topPlayer) topPlayer.style.display = 'block';
-        if (btnText) btnText.innerText = '編輯';
+        if (bottomDock) bottomDock.style.display = 'block';
+        if (topDocStrip) topDocStrip.style.display = 'flex';
+        if (editDoneBtn) editDoneBtn.style.display = 'none';
         prepareSentences();
+        if (prevView === 'edit') saveLastActiveDoc();
       } else {
         if (viewPlay) viewPlay.style.display = 'none';
         if (viewEdit) viewEdit.style.display = 'block';
-        if (topPlayer) topPlayer.style.display = 'none';
-        if (btnText) btnText.innerText = '完成';
+        if (bottomDock) bottomDock.style.display = 'none';
+        if (topDocStrip) topDocStrip.style.display = 'none';
+        if (editDoneBtn) editDoneBtn.style.display = 'flex';
         stopPlayback();
       }
     }
@@ -1828,12 +1939,12 @@
       const v = getSelectedVoice();
       const rateEl = document.getElementById('rateRange');
       const rate = rateEl ? parseFloat(rateEl.value) : 0.8;
-      const safeRate = Number.isFinite(rate) ? rate.toFixed(1) : '0.8';
+      const safeRateText = formatRateValue(rate);
       const langSelect = document.getElementById('langTypeSelect');
       const isZh = !langSelect || langSelect.value === 'zh';
       const langPrefix = isZh ? '普通話' : '英語';
       const voiceName = v && v.name ? v.name.split(' ')[0].replace(/[()]/g, '') : '預設';
-      infoEl.innerText = `${langPrefix} · ${voiceName} · ${safeRate}x`;
+      infoEl.innerText = `${langPrefix} · ${voiceName} · ${safeRateText}`;
     }
 
     function cancelSpeechSafely() {
@@ -1865,7 +1976,7 @@
       const isZh = !langSelect || langSelect.value === 'zh';
       const text = isZh ? '你好，這是點書神器朗讀測試。' : 'Hello, this is a voice preview test.';
       const rateEl = document.getElementById('rateRange');
-      const rate = rateEl ? Math.min(4.0, Math.max(0.1, parseFloat(rateEl.value) || 0.8)) : 0.8;
+      const rate = rateEl ? Math.min(4.0, Math.max(0.05, parseFloat(rateEl.value) || 0.8)) : 0.8;
 
       speechStartTimer = setTimeout(() => {
         try {
@@ -2056,31 +2167,72 @@
     /* =========================================
        單一字串 + 省略號自然停頓法 (防 iOS 吞音與幽靈逗號)
        ========================================= */
+    function applyLongSentencePacing(clause) {
+      const autoPaceEl = document.getElementById('autoPaceToggle');
+      if (autoPaceEl && !autoPaceEl.checked) return clause;
+
+      const text = String(clause || '').trim();
+      const hanziCount = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
+      if (hanziCount <= 7) return text;
+
+      const particleSet = new Set(['的', '地', '得', '着', '了', '過']);
+
+      // 優先使用瀏覽器原生 Intl.Segmenter 進行中文分詞，避免拆開詞語
+      if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+        try {
+          const segmenter = new Intl.Segmenter('zh-HK', { granularity: 'word' });
+          const segments = Array.from(segmenter.segment(text)).map(s => s.segment);
+          const result = [];
+          let chunk = '';
+          let chunkHanzi = 0;
+
+          const countHanzi = (str) => (str.match(/[\u4e00-\u9fa5]/g) || []).length;
+          const remainingHanziFrom = (idx) => {
+            let total = 0;
+            for (let k = idx; k < segments.length; k++) total += countHanzi(segments[k]);
+            return total;
+          };
+
+          for (let i = 0; i < segments.length; i++) {
+            const seg = segments[i];
+            chunk += seg;
+            chunkHanzi += countHanzi(seg);
+
+            if (chunkHanzi >= 4) {
+              // 若下一詞是單字虛字（的/地/得/着/了/過），順便吸附在當前拍尾端
+              if (i + 1 < segments.length && particleSet.has(segments[i + 1])) {
+                chunk += segments[i + 1];
+                chunkHanzi += countHanzi(segments[i + 1]);
+                i++;
+              }
+              if (remainingHanziFrom(i + 1) >= 2) {
+                result.push(chunk);
+                chunk = '';
+                chunkHanzi = 0;
+              }
+            }
+          }
+          if (chunk) result.push(chunk);
+          return result.join('……');
+        } catch (e) {
+          // 退回正則 Fallback
+        }
+      }
+
+      // 舊瀏覽器 Fallback：於較長中文句子中的虛字後作自然微停
+      return text.replace(/([\u4e00-\u9fa5]{3,}[的地得着了過])(?=[\u4e00-\u9fa5]{2,})/g, '$1……');
+    }
+
     function convertTextToSpeechScript(rawText) {
       const punctToggle = document.getElementById('readPunctuationToggle');
       const shouldReadPunct = punctToggle ? punctToggle.checked : true;
       const langSelect = document.getElementById('langTypeSelect');
       const isZh = !langSelect || langSelect.value === 'zh';
-      if (!shouldReadPunct) return rawText;
+      const source = String(rawText || '');
 
-      let t = String(rawText || '');
-      if (isZh) {
-        t = t.replace(/[:：][「『“]/g, '……冒號……開引號……');
-        t = t.replace(/[。][」』”]/g, '……句號……關引號……');
-        t = t.replace(/[！!][」』”]/g, '……感嘆號……關引號……');
-        t = t.replace(/[？?][」』”]/g, '……問號……關引號……');
-        t = t.replace(/[，,][」』”]/g, '……逗號……關引號……');
-        t = t.replace(/[:：]/g, '……冒號……');
-        t = t.replace(/[「『“]/g, '……開引號……');
-        t = t.replace(/[」』”]/g, '……關引號……');
-        t = t.replace(/[，,]/g, '……逗號……');
-        t = t.replace(/、/g, '……頓號……');
-        t = t.replace(/[。.]/g, '……句號……');
-        t = t.replace(/[！!]/g, '……感嘆號……');
-        t = t.replace(/[？?]/g, '……問號……');
-        t = t.replace(/[；;]/g, '……分號……');
-        return t.replace(/…+/g, '……').replace(/^……+|……+$/g, '').trim();
-      } else {
+      if (!isZh) {
+        if (!shouldReadPunct) return source;
+        let t = source;
         t = t.replace(/,/g, '... comma ...');
         t = t.replace(/\./g, '... period ...');
         t = t.replace(/!/g, '... exclamation mark ...');
@@ -2090,6 +2242,41 @@
         t = t.replace(/[」』”]/g, '... close quotation ...');
         return t.replace(/\s+/g, ' ').trim();
       }
+
+      // 先對每段純文字子句進行長句分拍，避免切到標點朗讀文字
+      const punctTokenRe = /([:：][「『“]|[。][」』”]|[！!][」』”]|[？?][」』”]|[，,][」』”]|[:：「『“」』”，,、。.！!？?；;])/g;
+      const paced = source
+        .split(punctTokenRe)
+        .map(part => {
+          if (!part) return '';
+          if (punctTokenRe.test(part)) {
+            punctTokenRe.lastIndex = 0;
+            return part;
+          }
+          return applyLongSentencePacing(part);
+        })
+        .join('');
+
+      if (!shouldReadPunct) {
+        return paced.replace(/…+/g, '……').replace(/^……+|……+$/g, '').trim();
+      }
+
+      let t = paced;
+      t = t.replace(/[:：][「『“]/g, '……冒號……開引號……');
+      t = t.replace(/[。][」』”]/g, '……句號……關引號……');
+      t = t.replace(/[！!][」』”]/g, '……感嘆號……關引號……');
+      t = t.replace(/[？?][」』”]/g, '……問號……關引號……');
+      t = t.replace(/[，,][」』”]/g, '……逗號……關引號……');
+      t = t.replace(/[:：]/g, '……冒號……');
+      t = t.replace(/[「『“]/g, '……開引號……');
+      t = t.replace(/[」』”]/g, '……關引號……');
+      t = t.replace(/[，,]/g, '……逗號……');
+      t = t.replace(/、/g, '……頓號……');
+      t = t.replace(/[。.]/g, '……句號……');
+      t = t.replace(/[！!]/g, '……感嘆號……');
+      t = t.replace(/[？?]/g, '……問號……');
+      t = t.replace(/[；;]/g, '……分號……');
+      return t.replace(/…+/g, '……').replace(/^……+|……+$/g, '').trim();
     }
 
     function setPlayButtonIcon(playing) {
@@ -2125,7 +2312,16 @@
       const origText = sentences[currentIndex].text;
       const scriptText = convertTextToSpeechScript(origText);
       const rateEl = document.getElementById('rateRange');
-      const rate = rateEl ? Math.min(4.0, Math.max(0.1, parseFloat(rateEl.value) || 0.8)) : 0.8;
+      const rate = rateEl ? Math.min(4.0, Math.max(0.05, parseFloat(rateEl.value) || 0.8)) : 0.8;
+      const repElNow = document.getElementById('repeatRange');
+      const maxRepNow = repElNow ? (parseInt(repElNow.value, 10) || 1) : 1;
+      const statusTag = document.getElementById('countdownStatus');
+      const remNow = Math.max(0, maxRepNow - (currentRepeat + 1));
+      if (statusTag) {
+        statusTag.innerText = maxRepNow > 1
+          ? `朗讀中：第 ${currentRepeat + 1}/${maxRepNow} 次（剩餘 ${remNow} 次）`
+          : `朗讀中（第 ${currentIndex + 1}/${sentences.length} 句）`;
+      }
       const sessionIndex = currentIndex;
 
       cancelSpeechSafely();
@@ -2147,17 +2343,22 @@
             if (!isPlaying || currentIndex !== sessionIndex) return;
             const repEl = document.getElementById('repeatRange');
             const maxRep = repEl ? (parseInt(repEl.value, 10) || 1) : 1;
+            const pauseEl = document.getElementById('pauseRange');
+            const pauseSec = pauseEl ? (parseInt(pauseEl.value, 10) || 5) : 5;
             currentRepeat++;
+
+            // 重複同一句之間與換下一句之前，皆統一使用用戶設定的停頓秒數
             if (currentRepeat < maxRep) {
-              startCountdown(2, () => playCurrent());
+              const remaining = maxRep - currentRepeat;
+              const label = `第 ${currentRepeat}/${maxRep} 次（剩餘 ${remaining} 次）`;
+              startCountdown(pauseSec, () => playCurrent(), label);
             } else {
+              const label = maxRep > 1 ? `第 ${maxRep}/${maxRep} 次完成（準備下一句）` : '';
               currentRepeat = 0;
-              const pauseEl = document.getElementById('pauseRange');
-              const pauseSec = pauseEl ? (parseInt(pauseEl.value, 10) || 5) : 5;
               startCountdown(pauseSec, () => {
                 currentIndex++;
                 playCurrent();
-              });
+              }, label);
             }
           };
 
@@ -2183,11 +2384,12 @@
       }, 60);
     }
 
-    function startCountdown(seconds, callback) {
+    function startCountdown(seconds, callback, prefixLabel = '') {
       if (countdownInterval) clearInterval(countdownInterval);
       let left = Math.max(1, parseInt(seconds, 10) || 1);
       const tag = document.getElementById('countdownStatus');
-      if (tag) tag.innerText = `停頓默寫中 (${left}s)`;
+      const formatMsg = (sec) => prefixLabel ? `${prefixLabel} · 停頓默寫中 (${sec}s)` : `停頓默寫中 (${sec}s)`;
+      if (tag) tag.innerText = formatMsg(left);
 
       countdownInterval = setInterval(() => {
         if (!isPlaying) {
@@ -2198,7 +2400,7 @@
         }
         left--;
         if (left > 0) {
-          if (tag) tag.innerText = `停頓默寫中 (${left}s)`;
+          if (tag) tag.innerText = formatMsg(left);
         } else {
           clearInterval(countdownInterval);
           countdownInterval = null;
@@ -2390,6 +2592,7 @@
       } else {
         history.unshift(pendingSavePayload);
         saveHistoryList(history);
+        saveLastActiveDoc();
         showToast('已成功儲存至題庫');
         switchView('play');
       }
@@ -2418,6 +2621,7 @@
         showToast(`已另存為「${newTitle}」`);
       }
       closeDuplicateModal();
+      saveLastActiveDoc();
       switchView('play');
     }
 
@@ -2498,6 +2702,7 @@
           if (titleInput) titleInput.value = item.title;
           if (textInput) textInput.value = item.text;
           setEditTag(itemTag);
+          saveLastActiveDoc();
           closeSavedList();
           switchView('play');
         };
@@ -2526,7 +2731,7 @@
 
       const payload = {
         app: '點書神器',
-        version: '2.04',
+        version: '2.05',
         exportedAt: formatNowTimestamp(),
         count: history.length,
         items: history
@@ -2682,11 +2887,28 @@
        安全初始化流程 (DOMContentLoaded，不受 CDN 阻斷)
        ========================================= */
     function initApp() {
-      // 確保預設課文在輸入欄中一定存在
+      // 依優先順序載入內容：1. last_active_doc  2. 題庫最新一筆  3. 預設範文
       const titleInput = document.getElementById('titleInput');
       const textInput = document.getElementById('textInput');
-      if (titleInput && !titleInput.value.trim()) titleInput.value = DEFAULT_TITLE;
-      if (textInput && !textInput.value.trim()) textInput.value = DEFAULT_TEXT;
+      const lastDoc = safeJsonParse(safeStorageGet('last_active_doc', ''), null);
+      const historyList = getHistory();
+      let initialDoc = null;
+
+      if (lastDoc && typeof lastDoc === 'object' && typeof lastDoc.text === 'string' && lastDoc.text.trim()) {
+        initialDoc = {
+          title: typeof lastDoc.title === 'string' && lastDoc.title.trim() ? lastDoc.title.trim() : DEFAULT_TITLE,
+          text: lastDoc.text,
+          tag: lastDoc.tag === '生字' ? '生字' : '課文'
+        };
+      } else if (historyList.length > 0 && historyList[0].text.trim()) {
+        initialDoc = historyList[0];
+      } else {
+        initialDoc = { title: DEFAULT_TITLE, text: DEFAULT_TEXT, tag: '課文' };
+      }
+
+      if (titleInput) titleInput.value = initialDoc.title;
+      if (textInput) textInput.value = initialDoc.text;
+      setEditTag(initialDoc.tag);
 
       // 恢復主題色與深淺色
       const savedColor = safeStorageGet('theme_color_hex', '#007AFF');
@@ -2714,12 +2936,14 @@
         const pauseEl = document.getElementById('pauseRange');
         const repeatEl = document.getElementById('repeatRange');
         const punctEl = document.getElementById('readPunctuationToggle');
+        const autoPaceEl = document.getElementById('autoPaceToggle');
         const langEl = document.getElementById('langTypeSelect');
 
         if (rateEl && savedSettings.rate !== undefined) rateEl.value = savedSettings.rate;
         if (pauseEl && savedSettings.pause !== undefined) pauseEl.value = savedSettings.pause;
         if (repeatEl && savedSettings.repeat !== undefined) repeatEl.value = savedSettings.repeat;
         if (punctEl) punctEl.checked = savedSettings.readPunct !== false;
+        if (autoPaceEl) autoPaceEl.checked = savedSettings.autoPace !== false;
         if (langEl && (savedSettings.langType === 'zh' || savedSettings.langType === 'en')) {
           langEl.value = savedSettings.langType;
         }
