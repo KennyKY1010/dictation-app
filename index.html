@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" id="statusBarStyleMeta" content="default">
   <meta name="apple-mobile-web-app-title" content="點書神器">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" id="themeColorMeta" content="#EEF2F7">
-  <title>點書神器 v2.07</title>
+  <meta name="theme-color" id="themeColorMeta" content="#F4F6FA">
+  <title>點書神器 v2.08</title>
   <link rel="icon" type="image/png" href="./logo.png">
   <link rel="apple-touch-icon" href="./logo.png">
   <link rel="manifest" href="./manifest.json">
@@ -28,6 +28,7 @@
       --success: #34C759;
       --bg-gradient: linear-gradient(160deg, #EEF2F7 0%, #F7F9FC 45%, #EBF1F8 100%);
       --bg-solid: #F2F5F9;
+      --header-bg: #F4F6FA;
       --glass-bg: rgba(255, 255, 255, 0.72);
       --glass-border: rgba(255, 255, 255, 0.85);
       --glass-shadow: 0 8px 32px rgba(0, 35, 90, 0.06);
@@ -57,6 +58,7 @@
     body.dark-mode {
       --bg-gradient: linear-gradient(160deg, #08090C 0%, #101318 50%, #0A0D12 100%);
       --bg-solid: #000000;
+      --header-bg: #14161B;
       --glass-bg: rgba(28, 28, 30, 0.74);
       --glass-border: rgba(255, 255, 255, 0.12);
       --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
@@ -118,36 +120,41 @@
     .icon-svg.fill { fill: currentColor; stroke: none; }
 
     /* =========================================
-       頂部磨砂毛玻璃控制區 (精簡固定 Header)
+       頂部一體化狀態列與導航列（消除兩截色 + 像素級置中對齊）
        ========================================= */
     .top-glass-header {
       flex-shrink: 0;
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border-bottom: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      padding: env(safe-area-inset-top) 14px 10px 14px;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0, 35, 90, 0.04);
+      padding: calc(env(safe-area-inset-top) + 4px) 12px 6px 12px;
       z-index: 50;
+    }
+    body.dark-mode .top-glass-header {
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
 
     .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 48px;
-      gap: 6px;
+      height: 38px;
+      gap: 8px;
     }
 
     .nav-left-group {
       display: flex;
       align-items: center;
       gap: 6px;
+      height: 38px;
       min-width: 0;
       flex: 1;
     }
     .nav-doc-title {
-      font-size: 1.08em;
+      display: block;
+      height: 38px;
+      line-height: 38px;
+      font-size: 1.06em;
       font-weight: 700;
       letter-spacing: -0.2px;
       color: var(--text);
@@ -161,13 +168,14 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      height: 38px;
       flex-shrink: 0;
     }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text);
@@ -179,18 +187,18 @@
       flex-shrink: 0;
     }
     .icon-btn.menu-btn {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
     }
     .icon-btn.menu-btn .icon-svg {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       stroke-width: 2.3;
     }
     .icon-btn.share-mini-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 19px;
       border: 1px solid var(--border);
       background: var(--card-bg);
       color: var(--primary);
@@ -235,9 +243,12 @@
     .nav-action-pill {
       display: flex;
       align-items: center;
+      justify-content: center;
+      height: 38px;
+      line-height: 1;
       gap: 4px;
-      padding: 6px 11px;
-      border-radius: 18px;
+      padding: 0 12px;
+      border-radius: 19px;
       border: 1px solid var(--border);
       background: var(--primary-soft);
       color: var(--primary);
@@ -982,9 +993,9 @@
 <body>
 
   <div class="app-wrapper">
-    <!-- 頂部極簡單行導航列（左側：選單 + 標題 + 標籤；右側：分享 + 編輯 / 完成） -->
-    <div class="top-glass-header" style="padding-bottom: 8px;">
-      <div class="nav-bar" style="min-height: 44px; gap: 6px;">
+    <!-- 頂部極簡單行導航列（左側：選單 + 純淨標題；右側：分享 + 編輯 / 完成） -->
+    <div class="top-glass-header">
+      <div class="nav-bar">
         <div class="nav-left-group">
           <button type="button" class="icon-btn menu-btn" onclick="openDrawer()" aria-label="開啟選單">
             <svg class="icon-svg" viewBox="0 0 24 24">
@@ -994,7 +1005,6 @@
             </svg>
           </button>
           <div class="nav-doc-title" id="articleTitleDisplay">第九課 狐狸和葡萄</div>
-          <span class="tag-pill passage" id="articleTagDisplay">課文</span>
         </div>
 
         <div class="nav-right-group">
@@ -1058,7 +1068,7 @@
         </button>
       </div>
 
-      <div class="dock-footer">點書神器 v2.07 · © 2026 Kenny.Y Studio</div>
+      <div class="dock-footer">點書神器 v2.08 · © 2026 Kenny.Y Studio</div>
     </div>
 
     <!-- 視圖 2：編輯 / 新增主題頁 -->
@@ -1101,7 +1111,7 @@
           </button>
         </div>
       </div>
-      <div class="copyright-footer">點書神器 v2.07 · © 2026 Kenny.Y Studio</div>
+      <div class="copyright-footer">點書神器 v2.08 · © 2026 Kenny.Y Studio</div>
     </div>
   </div>
 
@@ -1309,8 +1319,8 @@
     </div>
 
     <div class="drawer-footer">
-      <div class="drawer-version-badge">Version 2.07</div>
-      <div>點書神器 v2.07 · © 2026 Kenny.Y Studio</div>
+      <div class="drawer-version-badge">Version 2.08</div>
+      <div>點書神器 v2.08 · © 2026 Kenny.Y Studio</div>
     </div>
   </aside>
 
@@ -1549,11 +1559,12 @@
       if (toggle) toggle.checked = isDark;
       safeStorageSet('dark_mode', isDark ? '1' : '0');
 
-      // 同步更新 iOS / Android 頂部狀態列顏色與樣式
+      // 同步更新 iOS / Android 頂部狀態列顏色與樣式（與頂部 Header 完全一致，消除兩截色）
       const themeMeta = document.getElementById('themeColorMeta');
-      const statusBarColor = isDark ? '#101318' : '#EEF2F7';
+      const statusBarColor = isDark ? '#14161B' : '#F4F6FA';
       if (themeMeta) themeMeta.setAttribute('content', statusBarColor);
       document.documentElement.style.backgroundColor = statusBarColor;
+      document.body.style.backgroundColor = statusBarColor;
 
       const statusMeta = document.getElementById('statusBarStyleMeta');
       if (statusMeta) {
@@ -2144,8 +2155,8 @@
       if (paraInfo && sentences[currentIndex]) {
         const p = sentences[currentIndex].pIdx;
         paraInfo.innerText = currentTag === '生字'
-          ? `第 ${currentIndex + 1} / ${sentences.length} 項`
-          : `第 ${p} 段 · ${currentIndex + 1}/${sentences.length}`;
+          ? `生字 · ${currentIndex + 1}/${sentences.length}`
+          : `課文 · 第 ${p} 段 · ${currentIndex + 1}/${sentences.length}`;
       }
     }
 
@@ -2701,7 +2712,7 @@
 
       const payload = {
         app: '點書神器',
-        version: '2.07',
+        version: '2.08',
         exportedAt: formatNowTimestamp(),
         count: history.length,
         items: history

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dictation-app-v2.07';
+const CACHE_NAME = 'dictation-app-v2.08';
 const CORE_ASSETS = [
   './',
   './index.html',
