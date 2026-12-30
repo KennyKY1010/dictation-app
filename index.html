@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="點書神器">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" id="themeColorMeta" content="#EEF2F7">
-  <title>點書神器 v2.05</title>
+  <title>點書神器 v2.06</title>
   <link rel="icon" type="image/png" href="./logo.png">
   <link rel="apple-touch-icon" href="./logo.png">
   <link rel="manifest" href="./manifest.json">
@@ -272,17 +272,17 @@
     }
     body.dark-mode .tag-pill.vocab { color: #30D158; }
 
-    /* 播放器核心控制區 */
+    /* 播放器核心控制區（緊湊尺寸，釋放閱讀空間） */
     .player-controls {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 32px;
-      margin: 6px 0 2px 0;
+      gap: 28px;
+      margin: 4px 0 2px 0;
     }
     .btn-ctrl-circle {
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 1px solid var(--glass-border);
       background: var(--card-bg);
@@ -296,29 +296,29 @@
     }
     .btn-ctrl-circle:active { transform: scale(0.92); }
     .btn-ctrl-circle.play-main {
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       background: var(--active-card-bg);
       color: #FFFFFF;
       border: none;
-      box-shadow: 0 6px 18px var(--primary-soft);
+      box-shadow: 0 5px 16px var(--primary-soft);
     }
 
-    /* 主頁快捷調節玻璃面板 (語速獨立一行，停頓/重複並排，放大觸控手感) */
+    /* 主頁快捷調節玻璃面板 (緊湊高度，保留寬裕滑桿與大圓點手感) */
     .quick-tune-panel {
       background: rgba(118, 118, 128, 0.08);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
+      border-radius: 14px;
+      padding: 8px 12px 6px 12px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px 16px;
+      gap: 6px 14px;
     }
     .tune-item {
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 6px;
+      gap: 2px;
     }
     .tune-item.tune-full {
       grid-column: 1 / -1;
@@ -328,7 +328,7 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      font-size: 0.86em;
+      font-size: 0.82em;
       color: var(--subtext);
       font-weight: 700;
       padding: 0 2px;
@@ -449,10 +449,10 @@
     .sentence-card {
       background: var(--card-bg);
       border-radius: 16px;
-      padding: 13px 15px;
+      padding: 12px 14px;
       display: flex;
       align-items: flex-start;
-      gap: 11px;
+      gap: 9px;
       border: 1px solid var(--glass-border);
       cursor: pointer;
       transition: all 0.2s ease;
@@ -505,7 +505,7 @@
       flex-direction: column-reverse;
       align-items: center;
       vertical-align: bottom;
-      margin: 0 1.5px;
+      margin: 0 1px;
     }
     rt {
       font-size: var(--pinyin-font-size);
@@ -649,54 +649,35 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    /* 底部磨砂玻璃單手控制台 (Bottom One-Handed Dock) */
+    /* 底部磨砂玻璃精簡控制台 */
     .bottom-glass-dock {
       flex-shrink: 0;
       background: var(--glass-bg);
       backdrop-filter: blur(22px) saturate(180%);
       -webkit-backdrop-filter: blur(22px) saturate(180%);
       border-top: 1px solid var(--glass-border);
-      box-shadow: 0 -6px 28px rgba(0, 35, 90, 0.08);
-      padding: 10px 14px calc(env(safe-area-inset-bottom) + 6px) 14px;
+      box-shadow: 0 -6px 24px rgba(0, 35, 90, 0.08);
+      padding: 8px 14px calc(env(safe-area-inset-bottom) + 5px) 14px;
       z-index: 50;
     }
     body.dark-mode .bottom-glass-dock {
-      box-shadow: 0 -6px 28px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.42);
     }
-    .bottom-action-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
+    .bottom-glass-dock .status-strip {
+      margin-top: 5px;
+      font-size: 0.74em;
     }
-    .dock-action-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 7px 10px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text);
-      font-size: 0.86em;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s, transform 0.12s;
-    }
-    .dock-action-btn svg { color: var(--primary); }
-    .dock-action-btn:active {
-      background: var(--circle-bg);
-      transform: scale(0.95);
+    .bottom-glass-dock .countdown-text {
+      margin-top: 2px;
+      min-height: 15px;
+      font-size: 0.78em;
     }
     .dock-footer {
       text-align: center;
       font-size: 0.68em;
       color: var(--subtext);
       opacity: 0.72;
-      margin-top: 6px;
+      margin-top: 4px;
       letter-spacing: 0.2px;
     }
     .drawer-hint-text {
@@ -990,20 +971,41 @@
 <body>
 
   <div class="app-wrapper">
-    <!-- 頂部精簡固定毛玻璃列（只保留 Logo、App 名稱與目前課文標題） -->
+    <!-- 頂部導航列（左側：選單 + Logo + 名稱；右側：分享 + 編輯 / 完成） -->
     <div class="top-glass-header">
-      <div class="nav-bar" style="min-height: 42px;">
-        <div class="brand-title-wrap">
-          <img src="./logo.png" alt="點書神器" class="brand-logo-img brand-logo-mini">
-          <div class="app-brand-name">點書神器</div>
+      <div class="nav-bar" style="min-height: 44px;">
+        <div class="nav-left-group">
+          <button type="button" class="icon-btn menu-btn" onclick="openDrawer()" aria-label="開啟選單">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <line x1="3" y1="6.5" x2="21" y2="6.5"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="17.5" x2="21" y2="17.5"/>
+            </svg>
+          </button>
+          <div class="brand-title-wrap">
+            <img src="./logo.png" alt="點書神器" class="brand-logo-img brand-logo-mini">
+            <div class="app-brand-name">點書神器</div>
+          </div>
         </div>
 
-        <button type="button" class="nav-action-pill" id="editDoneBtn" onclick="toggleEditView()" style="display: none;">
-          <svg class="icon-svg sm" viewBox="0 0 24 24">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-          <span>完成</span>
-        </button>
+        <div class="nav-right-group">
+          <button type="button" class="icon-btn share-mini-btn" id="topShareBtn" onclick="shareCurrentArticle()" aria-label="分享目前文章" title="分享目前文章">
+            <svg class="icon-svg sm" viewBox="0 0 24 24">
+              <circle cx="18" cy="5" r="3"/>
+              <circle cx="6" cy="12" r="3"/>
+              <circle cx="18" cy="19" r="3"/>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+            </svg>
+          </button>
+          <button type="button" class="nav-action-pill" id="topEditBtn" onclick="toggleEditView()">
+            <svg class="icon-svg sm" id="topEditIconSvg" viewBox="0 0 24 24">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+            <span id="topEditBtnText">編輯</span>
+          </button>
+        </div>
       </div>
 
       <div class="current-doc-strip" id="topDocStrip" style="margin: 4px 2px 0 2px;">
@@ -1017,7 +1019,7 @@
       <div id="sentenceContainer"></div>
     </div>
 
-    <!-- 底部單手操作磨砂玻璃控制台 -->
+    <!-- 底部精簡磨砂玻璃控制台 -->
     <div class="bottom-glass-dock" id="bottomPlayerDock">
       <div class="quick-tune-panel">
         <div class="tune-item tune-full">
@@ -1052,35 +1054,7 @@
         </button>
       </div>
 
-      <div class="bottom-action-bar">
-        <button type="button" class="dock-action-btn" onclick="openDrawer()" aria-label="開啟選單">
-          <svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke-width: 2.3;">
-            <line x1="3" y1="6.5" x2="21" y2="6.5"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="17.5" x2="21" y2="17.5"/>
-          </svg>
-          <span>選單</span>
-        </button>
-        <button type="button" class="dock-action-btn" onclick="shareCurrentArticle()" aria-label="分享目前文章">
-          <svg class="icon-svg sm" viewBox="0 0 24 24">
-            <circle cx="18" cy="5" r="3"/>
-            <circle cx="6" cy="12" r="3"/>
-            <circle cx="18" cy="19" r="3"/>
-            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-          </svg>
-          <span>分享</span>
-        </button>
-        <button type="button" class="dock-action-btn" id="bottomEditBtn" onclick="toggleEditView()" aria-label="編輯內容">
-          <svg class="icon-svg sm" viewBox="0 0 24 24">
-            <path d="M12 20h9"/>
-            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
-          </svg>
-          <span id="bottomEditBtnText">編輯</span>
-        </button>
-      </div>
-
-      <div class="dock-footer">點書神器 v2.05 · © 2026 Kenny.Y Studio</div>
+      <div class="dock-footer">點書神器 v2.06 · © 2026 Kenny.Y Studio</div>
     </div>
 
     <!-- 視圖 2：編輯 / 新增主題頁 -->
@@ -1123,7 +1097,7 @@
           </button>
         </div>
       </div>
-      <div class="copyright-footer">點書神器 v2.05 · © 2026 Kenny.Y Studio</div>
+      <div class="copyright-footer">點書神器 v2.06 · © 2026 Kenny.Y Studio</div>
     </div>
   </div>
 
@@ -1331,8 +1305,8 @@
     </div>
 
     <div class="drawer-footer">
-      <div class="drawer-version-badge">Version 2.05</div>
-      <div>點書神器 v2.05 · © 2026 Kenny.Y Studio</div>
+      <div class="drawer-version-badge">Version 2.06</div>
+      <div>點書神器 v2.06 · © 2026 Kenny.Y Studio</div>
     </div>
   </aside>
 
@@ -1735,14 +1709,20 @@
       const viewEdit = document.getElementById('viewEdit');
       const bottomDock = document.getElementById('bottomPlayerDock');
       const topDocStrip = document.getElementById('topDocStrip');
-      const editDoneBtn = document.getElementById('editDoneBtn');
+      const topShareBtn = document.getElementById('topShareBtn');
+      const topEditBtnText = document.getElementById('topEditBtnText');
+      const topEditIconSvg = document.getElementById('topEditIconSvg');
 
       if (view === 'play') {
         if (viewPlay) viewPlay.style.display = 'block';
         if (viewEdit) viewEdit.style.display = 'none';
         if (bottomDock) bottomDock.style.display = 'block';
         if (topDocStrip) topDocStrip.style.display = 'flex';
-        if (editDoneBtn) editDoneBtn.style.display = 'none';
+        if (topShareBtn) topShareBtn.style.display = 'flex';
+        if (topEditBtnText) topEditBtnText.innerText = '編輯';
+        if (topEditIconSvg) {
+          topEditIconSvg.innerHTML = '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>';
+        }
         prepareSentences();
         if (prevView === 'edit') saveLastActiveDoc();
       } else {
@@ -1750,7 +1730,11 @@
         if (viewEdit) viewEdit.style.display = 'block';
         if (bottomDock) bottomDock.style.display = 'none';
         if (topDocStrip) topDocStrip.style.display = 'none';
-        if (editDoneBtn) editDoneBtn.style.display = 'flex';
+        if (topShareBtn) topShareBtn.style.display = 'none';
+        if (topEditBtnText) topEditBtnText.innerText = '完成';
+        if (topEditIconSvg) {
+          topEditIconSvg.innerHTML = '<polyline points="20 6 9 17 4 12"/>';
+        }
         stopPlayback();
       }
     }
@@ -2731,7 +2715,7 @@
 
       const payload = {
         app: '點書神器',
-        version: '2.05',
+        version: '2.06',
         exportedAt: formatNowTimestamp(),
         count: history.length,
         items: history
