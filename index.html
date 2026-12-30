@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="點書神器">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" id="themeColorMeta" content="#EEF2F7">
-  <title>點書神器 v2.06</title>
+  <title>點書神器 v2.07</title>
   <link rel="icon" type="image/png" href="./logo.png">
   <link rel="apple-touch-icon" href="./logo.png">
   <link rel="manifest" href="./manifest.json">
@@ -144,6 +144,17 @@
       align-items: center;
       gap: 6px;
       min-width: 0;
+      flex: 1;
+    }
+    .nav-doc-title {
+      font-size: 1.08em;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--text);
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .nav-right-group {
@@ -971,9 +982,9 @@
 <body>
 
   <div class="app-wrapper">
-    <!-- 頂部導航列（左側：選單 + Logo + 名稱；右側：分享 + 編輯 / 完成） -->
-    <div class="top-glass-header">
-      <div class="nav-bar" style="min-height: 44px;">
+    <!-- 頂部極簡單行導航列（左側：選單 + 標題 + 標籤；右側：分享 + 編輯 / 完成） -->
+    <div class="top-glass-header" style="padding-bottom: 8px;">
+      <div class="nav-bar" style="min-height: 44px; gap: 6px;">
         <div class="nav-left-group">
           <button type="button" class="icon-btn menu-btn" onclick="openDrawer()" aria-label="開啟選單">
             <svg class="icon-svg" viewBox="0 0 24 24">
@@ -982,10 +993,8 @@
               <line x1="3" y1="17.5" x2="21" y2="17.5"/>
             </svg>
           </button>
-          <div class="brand-title-wrap">
-            <img src="./logo.png" alt="點書神器" class="brand-logo-img brand-logo-mini">
-            <div class="app-brand-name">點書神器</div>
-          </div>
+          <div class="nav-doc-title" id="articleTitleDisplay">第九課 狐狸和葡萄</div>
+          <span class="tag-pill passage" id="articleTagDisplay">課文</span>
         </div>
 
         <div class="nav-right-group">
@@ -1006,11 +1015,6 @@
             <span id="topEditBtnText">編輯</span>
           </button>
         </div>
-      </div>
-
-      <div class="current-doc-strip" id="topDocStrip" style="margin: 4px 2px 0 2px;">
-        <div class="doc-title-text" id="articleTitleDisplay">第九課 狐狸和葡萄</div>
-        <span class="tag-pill passage" id="articleTagDisplay">課文</span>
       </div>
     </div>
 
@@ -1054,7 +1058,7 @@
         </button>
       </div>
 
-      <div class="dock-footer">點書神器 v2.06 · © 2026 Kenny.Y Studio</div>
+      <div class="dock-footer">點書神器 v2.07 · © 2026 Kenny.Y Studio</div>
     </div>
 
     <!-- 視圖 2：編輯 / 新增主題頁 -->
@@ -1097,7 +1101,7 @@
           </button>
         </div>
       </div>
-      <div class="copyright-footer">點書神器 v2.06 · © 2026 Kenny.Y Studio</div>
+      <div class="copyright-footer">點書神器 v2.07 · © 2026 Kenny.Y Studio</div>
     </div>
   </div>
 
@@ -1208,12 +1212,12 @@
             <div style="flex: 1; min-width: 0;">
               <div class="drawer-row-left">
                 <svg class="icon-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="9" y1="9" x2="9" y2="15"/><line x1="15" y1="9" x2="15" y2="15"/></svg>
-                長句自動分拍（約 4–5 字微停）
+                長句自動分拍（虛字自然微停）
               </div>
-              <div class="drawer-hint-text">長句會按詞語每 4–5 字略作換氣停頓</div>
+              <div class="drawer-hint-text">只在長句的「的、地、得、着、了、過、和、與」後略作停頓</div>
             </div>
             <label class="toggle-switch" onclick="event.stopPropagation()" style="margin-top: 2px;">
-              <input type="checkbox" id="autoPaceToggle" checked onchange="saveSettings()">
+              <input type="checkbox" id="autoPaceToggle" onchange="saveSettings()">
               <span class="slider"></span>
             </label>
           </div>
@@ -1305,8 +1309,8 @@
     </div>
 
     <div class="drawer-footer">
-      <div class="drawer-version-badge">Version 2.06</div>
-      <div>點書神器 v2.06 · © 2026 Kenny.Y Studio</div>
+      <div class="drawer-version-badge">Version 2.07</div>
+      <div>點書神器 v2.07 · © 2026 Kenny.Y Studio</div>
     </div>
   </aside>
 
@@ -1689,7 +1693,7 @@
         pause: pauseEl ? pauseEl.value : '5',
         repeat: repeatEl ? repeatEl.value : '1',
         readPunct: punctEl ? punctEl.checked : true,
-        autoPace: autoPaceEl ? autoPaceEl.checked : true,
+        autoPace: autoPaceEl ? autoPaceEl.checked : false,
         langType: langEl ? langEl.value : 'zh',
         voiceName: voiceEl && voiceEl.value ? voiceEl.value : savedVoiceName
       }));
@@ -1708,7 +1712,6 @@
       const viewPlay = document.getElementById('viewPlay');
       const viewEdit = document.getElementById('viewEdit');
       const bottomDock = document.getElementById('bottomPlayerDock');
-      const topDocStrip = document.getElementById('topDocStrip');
       const topShareBtn = document.getElementById('topShareBtn');
       const topEditBtnText = document.getElementById('topEditBtnText');
       const topEditIconSvg = document.getElementById('topEditIconSvg');
@@ -1717,7 +1720,6 @@
         if (viewPlay) viewPlay.style.display = 'block';
         if (viewEdit) viewEdit.style.display = 'none';
         if (bottomDock) bottomDock.style.display = 'block';
-        if (topDocStrip) topDocStrip.style.display = 'flex';
         if (topShareBtn) topShareBtn.style.display = 'flex';
         if (topEditBtnText) topEditBtnText.innerText = '編輯';
         if (topEditIconSvg) {
@@ -1729,7 +1731,6 @@
         if (viewPlay) viewPlay.style.display = 'none';
         if (viewEdit) viewEdit.style.display = 'block';
         if (bottomDock) bottomDock.style.display = 'none';
-        if (topDocStrip) topDocStrip.style.display = 'none';
         if (topShareBtn) topShareBtn.style.display = 'none';
         if (topEditBtnText) topEditBtnText.innerText = '完成';
         if (topEditIconSvg) {
@@ -2152,59 +2153,44 @@
        單一字串 + 省略號自然停頓法 (防 iOS 吞音與幽靈逗號)
        ========================================= */
     function applyLongSentencePacing(clause) {
+      let text = String(clause || '').trim();
+      if (!text) return '';
+
+      // 句中原本就有空格（例如「第四課 黑驢的下場」），一律轉為自然停頓 ……
+      text = text.replace(/[\s\u3000]+/g, '……');
+
       const autoPaceEl = document.getElementById('autoPaceToggle');
-      if (autoPaceEl && !autoPaceEl.checked) return clause;
+      if (!autoPaceEl || !autoPaceEl.checked) return text;
 
-      const text = String(clause || '').trim();
-      const hanziCount = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
-      if (hanziCount <= 7) return text;
+      const countHanzi = (str) => (str.match(/[\u4e00-\u9fa5]/g) || []).length;
+      if (countHanzi(text) <= 9) return text;
 
-      const particleSet = new Set(['的', '地', '得', '着', '了', '過']);
+      // 只在結構虛字／連接詞之後插入微停，絕不硬切名詞、動詞或疊字
+      const particles = new Set(['的', '地', '得', '着', '了', '過', '和', '與']);
+      const parts = text.split('……');
 
-      // 優先使用瀏覽器原生 Intl.Segmenter 進行中文分詞，避免拆開詞語
-      if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
-        try {
-          const segmenter = new Intl.Segmenter('zh-HK', { granularity: 'word' });
-          const segments = Array.from(segmenter.segment(text)).map(s => s.segment);
-          const result = [];
-          let chunk = '';
-          let chunkHanzi = 0;
+      const pacedParts = parts.map(part => {
+        if (countHanzi(part) <= 9) return part;
+        let out = '';
+        let sinceLastPause = 0;
 
-          const countHanzi = (str) => (str.match(/[\u4e00-\u9fa5]/g) || []).length;
-          const remainingHanziFrom = (idx) => {
-            let total = 0;
-            for (let k = idx; k < segments.length; k++) total += countHanzi(segments[k]);
-            return total;
-          };
+        for (let i = 0; i < part.length; i++) {
+          const ch = part[i];
+          out += ch;
+          if (/[\u4e00-\u9fa5]/.test(ch)) sinceLastPause++;
 
-          for (let i = 0; i < segments.length; i++) {
-            const seg = segments[i];
-            chunk += seg;
-            chunkHanzi += countHanzi(seg);
-
-            if (chunkHanzi >= 4) {
-              // 若下一詞是單字虛字（的/地/得/着/了/過），順便吸附在當前拍尾端
-              if (i + 1 < segments.length && particleSet.has(segments[i + 1])) {
-                chunk += segments[i + 1];
-                chunkHanzi += countHanzi(segments[i + 1]);
-                i++;
-              }
-              if (remainingHanziFrom(i + 1) >= 2) {
-                result.push(chunk);
-                chunk = '';
-                chunkHanzi = 0;
-              }
+          if (particles.has(ch) && sinceLastPause >= 3) {
+            const remaining = part.slice(i + 1);
+            if (countHanzi(remaining) >= 2) {
+              out += '……';
+              sinceLastPause = 0;
             }
           }
-          if (chunk) result.push(chunk);
-          return result.join('……');
-        } catch (e) {
-          // 退回正則 Fallback
         }
-      }
+        return out;
+      });
 
-      // 舊瀏覽器 Fallback：於較長中文句子中的虛字後作自然微停
-      return text.replace(/([\u4e00-\u9fa5]{3,}[的地得着了過])(?=[\u4e00-\u9fa5]{2,})/g, '$1……');
+      return pacedParts.join('……');
     }
 
     function convertTextToSpeechScript(rawText) {
@@ -2715,7 +2701,7 @@
 
       const payload = {
         app: '點書神器',
-        version: '2.06',
+        version: '2.07',
         exportedAt: formatNowTimestamp(),
         count: history.length,
         items: history
@@ -2927,7 +2913,7 @@
         if (pauseEl && savedSettings.pause !== undefined) pauseEl.value = savedSettings.pause;
         if (repeatEl && savedSettings.repeat !== undefined) repeatEl.value = savedSettings.repeat;
         if (punctEl) punctEl.checked = savedSettings.readPunct !== false;
-        if (autoPaceEl) autoPaceEl.checked = savedSettings.autoPace !== false;
+        if (autoPaceEl) autoPaceEl.checked = savedSettings.autoPace === true;
         if (langEl && (savedSettings.langType === 'zh' || savedSettings.langType === 'en')) {
           langEl.value = savedSettings.langType;
         }
